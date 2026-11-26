@@ -1,4 +1,4 @@
-export default function LogoMark({ size = 44 }) {
+export default function LogoMark({ size = 34 }) {
   return (
     <svg
       width={size}
@@ -8,15 +8,15 @@ export default function LogoMark({ size = 44 }) {
       aria-hidden="true"
       focusable="false"
     >
-      <g stroke="#E2E8F0" strokeWidth="3.2" strokeLinecap="round">
-        <path d="M18 12v40M46 12v40M18 24h28M18 44h28" />
+      <g stroke="currentColor" strokeWidth="3.4" strokeLinecap="round">
+        <path d="M16 10v44M48 10v44M16 22h32M16 42h32" />
       </g>
-      <path d="M18 24L46 44" stroke="#F47B20" strokeWidth="3.2" strokeLinecap="round" />
-      <g fill="#F47B20">
-        <circle cx="18" cy="24" r="3.8" />
-        <circle cx="46" cy="24" r="3.8" />
-        <circle cx="18" cy="44" r="3.8" />
-        <circle cx="46" cy="44" r="3.8" />
+      <path d="M16 22L48 42M48 22L16 42" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" opacity="0.55" />
+      <g fill="currentColor">
+        <circle cx="16" cy="22" r="3.6" />
+        <circle cx="48" cy="22" r="3.6" />
+        <circle cx="16" cy="42" r="3.6" />
+        <circle cx="48" cy="42" r="3.6" />
       </g>
     </svg>
   )

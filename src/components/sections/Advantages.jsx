@@ -1,5 +1,5 @@
-import { ADVANTAGES } from '../../data/content.js'
 import { ICONS } from '../icons.jsx'
+import { ADVANTAGES } from '../../data/content.js'
 
 export default function Advantages() {
   return (
@@ -10,13 +10,8 @@ export default function Advantages() {
             const Icon = ICONS[item.icon]
             return (
               <li className="advantages__item" key={item.title}>
-                <span className="advantages__icon" aria-hidden="true">
-                  <Icon size={21} />
-                </span>
-                <span>
-                  <span className="advantages__title">{item.title}</span>
-                  <span className="advantages__note">{item.note}</span>
-                </span>
+                <Icon size={22} className="advantages__icon" />
+                <span className="advantages__title">{item.title}</span>
               </li>
             )
           })}
