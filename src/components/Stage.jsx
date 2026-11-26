@@ -1,85 +1,45 @@
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import HeroCopy from './HeroCopy.jsx'
-import StageFallback from './StageFallback.jsx'
-import ScaffoldScene from './three/ScaffoldScene.jsx'
-import { useStageProgress } from '../hooks/useStageProgress.js'
-import {
-  useReducedMotion,
-  useRenderQuality,
-  useWebGLSupport,
-} from '../hooks/useEnvironment.js'
-import { SCENES } from '../data/content.js'
+import { usePhotoParallax } from '../hooks/usePhotoParallax.js'
 
-const BOUNDARIES = [0, 0.17, 0.36, 0.53, 0.7, 0.87]
-
+/**
+ * Photographic hero. One real construction photograph, already showing a worker
+ * positioning a steel tube, held still: no scene sequence, no assembly animation.
+ * The only motion is a few pixels of pointer parallax on capable devices.
+ */
 export default function Stage({ onConsult }) {
   const sectionRef = useRef(null)
-  const [stage, setStage] = useState(0)
-  const [sceneActive, setSceneActive] = useState(true)
-  const reducedMotion = useReducedMotion()
-  const webgl = useWebGLSupport()
-  const quality = useRenderQuality()
-  const progressRef = useStageProgress(sectionRef, BOUNDARIES, setStage, setSceneActive)
-
-  if (reducedMotion || webgl === false) {
-    return <StageFallback onConsult={onConsult} />
-  }
-
-  const activeScene = stage > 0 ? SCENES[stage - 1] : null
+  const photoRef = usePhotoParallax(sectionRef)
 
   return (
     <section
       id="home"
       className="stage"
       ref={sectionRef}
-      aria-label="تجربه سه‌بعدی روایی از اجرای داربست فلزی"
+      aria-label="اجرای داربست فلزی لوله و بست"
     >
-      <div className="stage__sticky">
-        <div
-          className="stage__canvas"
-          role="img"
-          aria-label="نمای سه‌بعدی سازه داربست لوله و بست در نور غروب، از نمای کلی تا جزئیات اتصال"
-        >
-          {webgl && (
-            <ScaffoldScene progressRef={progressRef} quality={quality} active={sceneActive} />
-          )}
-        </div>
+      <div className="stage__media">
+        <img
+          ref={photoRef}
+          className="stage__photo"
+          src="/images/svc-3.jpg"
+          alt="کارگر داربست با کلاه ایمنی در حال جایگذاری لوله فولادی روی سازه لوله و بست"
+          width="1500"
+          height="2251"
+          fetchPriority="high"
+        />
+        <span className="stage__grade" aria-hidden="true" />
+        <span className="stage__vignette" aria-hidden="true" />
+      </div>
 
-        <div className="stage__scrim" aria-hidden="true" />
+      <div className="stage__overlay">
+        <div className="container stage__inner">
+          <HeroCopy onConsult={onConsult} />
 
-        <div className="stage__overlay">
-          <div className="container">
-            <HeroCopy onConsult={onConsult} out={stage > 0} />
-          </div>
-
-          <div className={`scene-caption ${activeScene ? 'is-visible' : ''}`}>
-            {activeScene && (
-              <>
-                <span className="scene-caption__index">
-                  {activeScene.index} — {activeScene.label}
-                </span>
-                <h2 className="scene-caption__title">{activeScene.title}</h2>
-                <p className="scene-caption__text">{activeScene.text}</p>
-              </>
-            )}
-          </div>
-
-          <div className="progress-rail" aria-hidden="true">
-            {SCENES.map((scene, index) => (
-              <div
-                key={scene.id}
-                className={`progress-rail__item ${stage - 1 === index ? 'is-active' : ''}`}
-              >
-                <span className="progress-rail__dot" />
-                <span className="progress-rail__label">{scene.label}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className={`scroll-hint ${stage > 0 ? 'is-hidden' : ''}`}>
-            <span>برای مشاهده اجرای سازه اسکرول کنید</span>
-            <span className="scroll-hint__line" />
-          </div>
+          <figure className="stage__caption">
+            <span className="stage__caption-index">کارگاه اجرا</span>
+            <figcaption>جایگذاری لوله فولادی در سازه لوله و بست</figcaption>
+          </figure>
         </div>
       </div>
     </section>

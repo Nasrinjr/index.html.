@@ -32,7 +32,7 @@ export const SERVICES = [
     icon: 'factory',
     title: 'داربست صنعتی و کارگاهی',
     text: 'داربست صنعتی برای تأسیسات، تعمیرات و سازه‌های کارگاهی.',
-    image: '/images/svc-3.jpg',
+    image: '/images/project-2.jpg',
   },
   {
     icon: 'frame',
@@ -58,44 +58,6 @@ export const PROJECTS = [
   { image: '/images/project-1.jpg', caption: 'نمونه اجرای داربست — تصویر نمونه' },
   { image: '/images/project-2.jpg', caption: 'نمونه اجرای داربست — تصویر نمونه' },
   { image: '/images/project-3.jpg', caption: 'نمونه اجرای داربست — تصویر نمونه' },
-]
-
-export const SCENES = [
-  {
-    id: 'overview',
-    label: 'نمای کلی',
-    index: '۰۱',
-    title: 'نمای کلی سازه',
-    text: 'داربست لوله و بست از پایه تا تراز نهایی، متناسب با ابعاد پروژه.',
-  },
-  {
-    id: 'detail',
-    label: 'جزئیات',
-    index: '۰۲',
-    title: 'جزئیات اتصال',
-    text: 'لوله‌های فولادی، بست‌های اتصال و مهاربندی، با دقت اجرایی.',
-  },
-  {
-    id: 'build',
-    label: 'اجرا',
-    index: '۰۳',
-    title: 'اجرای مرحله‌به‌مرحله',
-    text: 'چیدمان لوله، تراز و مهاربندی به‌صورت لایه‌به‌لایه انجام می‌شود.',
-  },
-  {
-    id: 'complete',
-    label: 'تکمیل',
-    index: '۰۴',
-    title: 'تکمیل سازه',
-    text: 'سازه آماده استفاده؛ دسترسی مطمئن برای اجرای نما و تأسیسات.',
-  },
-  {
-    id: 'next',
-    label: 'ادامه',
-    index: '۰۵',
-    title: 'ادامه مسیر',
-    text: 'برای دیدن خدمات، نمونه پروژه‌ها و شرایط همکاری ادامه دهید.',
-  },
 ]
 
 export const BLOG_POSTS = [

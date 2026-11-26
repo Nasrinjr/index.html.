@@ -1,8 +1,8 @@
 import { ArrowLeft, Building, Phone, Shield } from './icons.jsx'
 
-export default function HeroCopy({ onConsult, out = false }) {
+export default function HeroCopy({ onConsult }) {
   return (
-    <div className={`hero-copy ${out ? 'is-out' : ''}`}>
+    <div className="hero-copy">
       <span className="hero-badge">
         <span className="dot" />
         اجرای داربست لوله و بست

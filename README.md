@@ -1,13 +1,13 @@
 # داربست فلزی فرهاد
 
-وب‌سایت فارسی (RTL) شرکت «داربست فلزی فرهاد» با تجربه سه‌بعدی سینمایی از اجرای داربست لوله و بست.
+وب‌سایت فارسی (RTL) شرکت «داربست فلزی فرهاد» برای اجرا و اجاره داربست لوله و بست.
 
 ## Stack
 
 - **Vite 6 + React 18** — single page, full RTL.
-- **Three.js / React Three Fiber** — procedural scaffolding scene (galvanized steel
-  tubes, couplers, timber decks), scroll-linked camera path, generated sky
-  environment and facade textures. No external 3D or HDR assets.
+- **Photographic hero** — a real construction photograph of a worker positioning a
+  steel tube, held still behind a navy grade. No animated scene, no 3D assembly
+  sequence; the only motion is a few pixels of pointer parallax on desktop.
 - **Node HTTP API** (`server/index.js`) — stores consultation requests in a JSON
   file inside the compose volume. No dependencies, no build step.
 
@@ -26,13 +26,13 @@ Or run the whole stack: `docker compose -f docker-compose.base44.yml up -d`.
 ```
 src/
   components/
-    Stage.jsx              sticky scroll stage: 3D canvas + hero + scene captions
-    StageFallback.jsx      static photo hero when WebGL is unavailable
-    three/                 scaffold geometry, camera rig, site, generated textures
+    Stage.jsx              photographic hero + overlay copy
     sections/              advantages, services, about/projects, blog, contact
+  hooks/
+    usePhotoParallax.js    subtle pointer parallax on the hero photograph
   data/content.js          all Persian copy in one place
   styles/                  design tokens + per-area stylesheets
-public/images/             replaceable photography (services, projects, hero fallback)
+public/images/             replaceable photography (hero, services, projects)
 public/fonts/              self-hosted Vazirmatn
 server/index.js            POST /api/consultations, GET /api/health
 ```
@@ -40,8 +40,10 @@ server/index.js            POST /api/consultations, GET /api/health
 ## Notes
 
 - Project photographs in `public/images/` are stock placeholders — replace the
-  files (same names) with real project photos.
-- The 3D stage falls back to a photographic hero when WebGL is missing or the
-  visitor prefers reduced motion.
+  files (same names) with real project photos. The hero uses
+  `public/images/svc-3.jpg`; keep that file name or update `src/components/Stage.jsx`.
+- The site is intentionally still: sections fade in once, and nothing on the page
+  animates on scroll. Pointer parallax on the hero is disabled for touch devices
+  and for visitors who prefer reduced motion.
 - Contact details are intentionally not invented: the site collects consultation
   requests through the form instead of publishing a phone number or address.
