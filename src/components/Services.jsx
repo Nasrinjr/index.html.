@@ -1,6 +1,7 @@
 import { useContact } from '../contact.jsx'
 import { services } from '../data/site.js'
 import Icon from './Icon.jsx'
+import Reveal from './Reveal.jsx'
 
 export default function Services() {
   const { openContact } = useContact()
@@ -8,37 +9,40 @@ export default function Services() {
   return (
     <section className="services" id="services">
       <div className="container">
-        <div className="section-head">
+        <Reveal className="section-head">
           <span className="section-kicker">خدمات ما</span>
           <h2 className="section-title">خدمات داربست</h2>
-        </div>
+        </Reveal>
 
         <div className="services-grid">
-          {services.map((service) => (
-            <button
-              type="button"
-              className="service-card"
-              key={service.id}
-              onClick={() => openContact(service.title)}
-              aria-label={`${service.title} — درخواست مشاوره`}
-            >
-              <img
-                src={service.image}
-                alt={service.title}
-                className="service-image"
-                loading="lazy"
-                decoding="async"
-              />
-              <span className="service-body">
-                <span className="service-text">
-                  <span className="service-title">{service.title}</span>
-                  <span className="service-desc">{service.description}</span>
+          {services.map((service, index) => (
+            <Reveal key={service.id} delay={(index % 3) * 90}>
+              <button
+                type="button"
+                className="service-card"
+                onClick={() => openContact(service.title)}
+                aria-label={`${service.title} — درخواست مشاوره`}
+              >
+                <span className="service-media">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    className="service-image"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </span>
-                <span className="service-arrow">
-                  <Icon name="arrowUpLeft" size={18} strokeWidth={2} />
+                <span className="service-body">
+                  <span className="service-text">
+                    <span className="service-title">{service.title}</span>
+                    <span className="service-desc">{service.description}</span>
+                  </span>
+                  <span className="service-arrow">
+                    <Icon name="arrowUpLeft" size={18} strokeWidth={2} />
+                  </span>
                 </span>
-              </span>
-            </button>
+              </button>
+            </Reveal>
           ))}
         </div>
       </div>

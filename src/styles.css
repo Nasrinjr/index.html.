@@ -125,6 +125,11 @@ ul {
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .btn-primary {
@@ -361,53 +366,45 @@ ul {
   gap: 14px;
 }
 
-.hero-arrow {
-  position: absolute;
-  top: 50%;
-  z-index: 3;
-  padding: 12px;
-  background: none;
-  border: 0;
-  color: rgba(255, 255, 255, 0.8);
-  cursor: pointer;
+/* The hero photograph itself never moves or changes; only the copy enters. */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.hero-arrow:hover {
-  color: #fff;
+.hero-title,
+.hero-subtitle,
+.hero-actions {
+  animation: heroRise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-.hero-arrow--prev {
-  right: 12px;
+.hero-subtitle {
+  animation-delay: 0.09s;
 }
 
-.hero-arrow--next {
-  left: 12px;
+.hero-actions {
+  animation-delay: 0.18s;
 }
 
-.hero-dots {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  z-index: 3;
-  display: flex;
-  gap: 9px;
-  transform: translateX(-50%);
+/* ---------- scroll reveal ---------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-.hero-dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  background: rgba(255, 255, 255, 0.42);
-  border: 0;
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.hero-dot.is-active {
-  width: 22px;
-  background: #fff;
-  border-radius: 4px;
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- advantages ---------- */
@@ -451,12 +448,12 @@ ul {
 /* ---------- services ---------- */
 
 .services {
-  padding: 92px 0 100px;
+  padding: 108px 0 118px;
   background: var(--paper);
 }
 
 .section-head {
-  margin-bottom: 44px;
+  margin-bottom: 54px;
 }
 
 .section-kicker {
@@ -477,12 +474,18 @@ ul {
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px 28px;
+  gap: 34px 30px;
+}
+
+.services-grid > .reveal {
+  display: flex;
 }
 
 .service-card {
   display: flex;
+  flex: 1;
   flex-direction: column;
+  width: 100%;
   padding: 0;
   overflow: hidden;
   text-align: right;
@@ -490,11 +493,21 @@ ul {
   border: 1px solid #e6e8ec;
   border-radius: 10px;
   cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 0.35s ease;
 }
 
 .service-card:hover {
+  transform: translateY(-6px);
   border-color: #d3d7de;
-  box-shadow: 0 14px 30px rgba(16, 23, 33, 0.09);
+  box-shadow: 0 22px 44px rgba(16, 23, 33, 0.14);
+}
+
+.service-media {
+  display: block;
+  overflow: hidden;
 }
 
 .service-image {
@@ -502,6 +515,11 @@ ul {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   background: #dfe3e8;
+  transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.service-card:hover .service-image {
+  transform: scale(1.055);
 }
 
 .service-body {
@@ -509,7 +527,7 @@ ul {
   align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
-  padding: 20px 20px 22px;
+  padding: 22px 22px 24px;
 }
 
 .service-text {
@@ -549,7 +567,7 @@ ul {
 /* ---------- about & projects ---------- */
 
 .about-projects {
-  padding: 96px 0;
+  padding: 116px 0;
   background: var(--navy);
   color: #fff;
 }
@@ -557,16 +575,12 @@ ul {
 .about-projects-grid {
   display: grid;
   grid-template-columns: 1fr 1.02fr;
-  gap: 72px;
+  gap: 88px;
   align-items: center;
 }
 
 .projects-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 26px;
 }
 
 .projects-title {
@@ -574,75 +588,66 @@ ul {
   font-weight: 800;
 }
 
-.projects-nav {
-  display: flex;
-  gap: 8px;
-}
-
-.projects-arrow {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 6px;
-  color: #fff;
-  cursor: pointer;
-}
-
-.projects-arrow:hover {
-  border-color: var(--orange);
-  color: var(--orange);
-}
-
 .projects-gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+  gap: 16px;
 }
 
 .project-thumb {
+  display: block;
+  width: 100%;
   aspect-ratio: 3 / 4;
   padding: 0;
   overflow: hidden;
   background: #1a222e;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+    border-color 0.35s ease;
 }
 
 .project-thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.project-thumb:hover {
+  transform: translateY(-4px);
+  border-color: rgba(248, 124, 29, 0.55);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.4);
 }
 
 .project-thumb:hover img {
-  opacity: 0.88;
+  transform: scale(1.07);
 }
 
 .about-image {
   width: 100%;
   aspect-ratio: 16 / 10;
-  margin-bottom: 26px;
+  margin-bottom: 30px;
   object-fit: cover;
   background: #1a222e;
   border-radius: 10px;
 }
 
 .about-title {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
   font-size: clamp(1.4rem, 2.1vw, 1.8rem);
   font-weight: 800;
 }
 
 .about-text {
   max-width: 52ch;
-  margin-bottom: 26px;
+  margin-bottom: 30px;
   color: #b7c0cc;
   font-size: 15px;
-  line-height: 2.05;
+  line-height: 2.1;
 }
 
 /* ---------- contact banner ---------- */
@@ -651,7 +656,7 @@ ul {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 360px;
+  min-height: 390px;
   overflow: hidden;
   background: var(--navy);
 }
@@ -682,7 +687,7 @@ ul {
   z-index: 2;
   display: flex;
   justify-content: flex-end;
-  padding-block: 56px;
+  padding-block: 68px;
 }
 
 .banner-copy {
@@ -707,6 +712,16 @@ ul {
 .banner-cta {
   height: 52px;
   padding: 0 28px;
+  transition:
+    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.banner-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(9, 14, 20, 0.35);
 }
 
 /* ---------- footer ---------- */
@@ -1359,14 +1374,6 @@ ul {
     gap: 10px;
   }
 
-  .hero-arrow--prev {
-    right: 0;
-  }
-
-  .hero-arrow--next {
-    left: 0;
-  }
-
   .btn {
     height: 46px;
     padding: 0 18px;
@@ -1402,16 +1409,16 @@ ul {
   }
 
   .services {
-    padding: 64px 0 72px;
+    padding: 72px 0 80px;
   }
 
   .services-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 24px;
   }
 
   .about-projects {
-    padding: 64px 0;
+    padding: 76px 0;
   }
 
   .projects-gallery {
@@ -1440,5 +1447,37 @@ ul {
 
   .cta-panel {
     padding: 26px;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title,
+  .hero-subtitle,
+  .hero-actions {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .service-card,
+  .service-image,
+  .project-thumb,
+  .project-thumb img,
+  .banner-cta {
+    transition: none;
+  }
+
+  .service-card:hover,
+  .service-card:hover .service-image,
+  .project-thumb:hover,
+  .project-thumb:hover img,
+  .banner-cta:hover {
+    transform: none;
   }
 }
