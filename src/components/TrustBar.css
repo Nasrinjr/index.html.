@@ -2,7 +2,7 @@
   position: relative;
   z-index: 2;
   margin-top: -56px;
-  padding: 82px 0 30px;
+  padding: 70px 0 22px;
   background: var(--cream);
   clip-path: polygon(0 0, 100% 56px, 100% 100%, 0 100%);
 }
@@ -22,7 +22,7 @@
 }
 
 .trust__item + .trust__item {
-  border-inline-start: 1px solid var(--line);
+  border-inline-start: 1px solid var(--orange);
 }
 
 .trust__icon {

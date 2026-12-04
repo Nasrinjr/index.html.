@@ -44,16 +44,12 @@ export const trustItems = [
   { id: "quality", title: "تعهد به کیفیت" },
 ];
 
+// Right-to-left order as in the reference: civil projects first (rightmost).
 export const serviceCards = [
   {
-    title: "داربست نمای ساختمان",
-    src: "/images/service-facade.jpg",
-    alt: "داربست فلزی روی نمای یک ساختمان در حال بازسازی",
-  },
-  {
-    title: "داربست صنعتی",
-    src: "/images/service-industrial.jpg",
-    alt: "سازه داربست صنعتی در یک مجموعه صنعتی",
+    title: "پروژه‌های عمرانی",
+    src: "/images/service-civil.jpg",
+    alt: "کارگاه پروژه عمرانی با سازه‌های فلزی",
   },
   {
     title: "اجرای داربست لوله و بست",
@@ -61,8 +57,13 @@ export const serviceCards = [
     alt: "لوله و بست فلزی داربست در محل اجرا",
   },
   {
-    title: "پروژه‌های عمرانی",
-    src: "/images/service-civil.jpg",
-    alt: "کارگاه پروژه عمرانی با سازه‌های فلزی",
+    title: "داربست صنعتی",
+    src: "/images/service-industrial.jpg",
+    alt: "سازه داربست صنعتی در یک مجموعه صنعتی",
+  },
+  {
+    title: "داربست نمای ساختمان",
+    src: "/images/service-facade.jpg",
+    alt: "داربست فلزی روی نمای یک ساختمان در حال بازسازی",
   },
 ];

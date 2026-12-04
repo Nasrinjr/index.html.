@@ -9,6 +9,7 @@ export default function Services() {
         <h2 className="section-title services__title">
           خدمات <span>ما</span>
         </h2>
+        <span className="services__rule" aria-hidden="true" />
 
         <ul className="services__grid">
           {serviceCards.map((card) => (

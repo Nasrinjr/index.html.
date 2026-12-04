@@ -1,10 +1,18 @@
 .services {
-  padding: 0 0 30px;
+  padding: 0 0 24px;
   background: var(--cream);
 }
 
 .services__title {
-  margin-bottom: 18px;
+  margin-bottom: 10px;
+}
+
+.services__rule {
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin: 0 auto 20px;
+  background: var(--navy);
 }
 
 .services__grid {

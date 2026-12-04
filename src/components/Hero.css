@@ -35,9 +35,9 @@
 }
 
 .hero__content {
-  width: min(520px, 100%);
+  width: min(600px, 100%);
   padding-block: 28px;
-  text-align: left;
+  text-align: right;
 }
 
 .hero__rule {
@@ -60,6 +60,10 @@
   font-size: clamp(26px, 2.8vw, 36px);
   font-weight: 800;
   line-height: 1.42;
+}
+
+.hero__title-accent {
+  color: var(--orange);
 }
 
 .hero__content .btn {

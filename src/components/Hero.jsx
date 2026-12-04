@@ -24,7 +24,7 @@ export default function Hero() {
           <h1 className="hero__title">
             اجرای مطمئن و اصولی
             <br />
-            داربست فلزی
+            <span className="hero__title-accent">داربست فلزی</span>
           </h1>
           <a className="btn btn--orange" href="#services">
             <span>مشاهده خدمات ما</span>

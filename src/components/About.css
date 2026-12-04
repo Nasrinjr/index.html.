@@ -1,7 +1,7 @@
 .about {
   position: relative;
   overflow: hidden;
-  padding: 26px 0 28px;
+  padding: 24px 0 28px;
   background: var(--cream);
 }
 
@@ -9,7 +9,7 @@
   position: absolute;
   inset: 0;
   background-image: url("/images/about-bg.jpg");
-  background-position: center;
+  background-position: 100% 50%;
   background-size: cover;
   filter: grayscale(1);
   opacity: 0.09;
@@ -18,33 +18,47 @@
 
 .about__inner {
   position: relative;
-  max-width: 820px;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.about__copy {
+  max-width: 640px;
+  text-align: right;
+}
+
+.about__title {
+  text-align: right;
 }
 
 .about__rule {
   display: block;
   width: 56px;
   height: 2px;
-  margin: 10px auto 12px;
+  margin: 10px 0 12px;
   background: var(--orange);
 }
 
 .about__text {
-  max-width: 720px;
-  margin-inline: auto;
   font-size: 14.5px;
   line-height: 1.85;
   color: rgba(27, 43, 56, 0.78);
 }
 
 .about__btn {
-  margin-top: 16px;
+  flex: none;
 }
 
 @media (max-width: 900px) {
   .about {
-    padding: 48px 0 56px;
+    padding: 32px 0 36px;
+  }
+  .about__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
   }
   .about__text {
     font-size: 15px;

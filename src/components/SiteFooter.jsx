@@ -22,7 +22,7 @@ export default function SiteFooter() {
 
         <div className="footer__brand">
           <h2 className="footer__title">
-            داربست بهتر، <span>ساخت مطمئن‌تر</span>
+            <span>داربست بهتر</span>، ساخت مطمئن‌تر
           </h2>
           <p className="footer__sub">همراه شما در تمامی مراحل اجرا</p>
         </div>
