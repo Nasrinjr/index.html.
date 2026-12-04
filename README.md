@@ -1,13 +1,19 @@
-# index.html.
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>داربست فلزی فرهاد</title>
-</head>
-<body>
-    <h1>داربست فلزی فرهاد</h1>
-    <p>اجرای داربست فلزی لوله و بست</p>
-</body>
-</html>
+# داربست فلزی فرهاد — وب‌سایت شرکتی
+
+وب‌سایت یک‌صفحه‌ای فارسی (RTL) برای «داربست فلزی فرهاد»، ساخته‌شده با React و Vite.
+
+## اجرا
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # خروجی در dist/
+```
+
+## ساختار
+
+- `src/components/` — بخش‌های صفحه: نوار بالایی، هدر، هیرو، نوار اعتماد، درباره ما، خدمات و فوتر. هر کامپوننت فایل CSS خودش را دارد.
+- `src/data/site.js` — متن‌ها، لینک‌ها و تصاویر هر بخش.
+- `src/styles/global.css` — توکن‌های رنگ (کرم `#F5F2EE`، سرمه‌ای `#1B2B38`، نارنجی `#C76D49`)، تایپوگرافی و دکمه‌ها.
+- `public/images/` — عکس‌های پروژه‌ها و داربست.
+- `public/fonts/` — فونت وزیرمتن (Vazirmatn) به‌صورت متغیر و میزبانی‌شده محلی.

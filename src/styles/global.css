@@ -1,0 +1,148 @@
+:root {
+  --cream: #f5f2ee;
+  --navy: #1b2b38;
+  --orange: #c76d49;
+  --orange-dark: #b25d3b;
+  --line: rgba(27, 43, 56, 0.12);
+  --container: 1040px;
+  --gutter: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: "Vazirmatn", "Segoe UI", Tahoma, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:target {
+  scroll-margin-top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btn svg {
+  flex: none;
+}
+
+.btn--orange {
+  background: var(--orange);
+  color: #fff;
+}
+
+.btn--orange:hover {
+  background: var(--orange-dark);
+}
+
+.btn--outline {
+  border-color: var(--orange);
+  color: var(--orange);
+  background: transparent;
+}
+
+.btn--outline:hover {
+  background: var(--orange);
+  color: #fff;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 3px;
+}
+
+.section-title {
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--navy);
+}
+
+.section-title span {
+  color: var(--orange);
+}
+
+@media (max-width: 560px) {
+  :root {
+    --gutter: 18px;
+  }
+  body {
+    font-size: 15px;
+  }
+}

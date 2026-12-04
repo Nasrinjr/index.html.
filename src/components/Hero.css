@@ -1,0 +1,142 @@
+.hero {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+  background: #16232d;
+}
+
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 33, 43, 0.94) 0%,
+    rgba(20, 33, 43, 0.82) 28%,
+    rgba(20, 33, 43, 0.42) 55%,
+    rgba(20, 33, 43, 0) 80%
+  );
+}
+
+.hero__inner {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.hero__content {
+  width: min(520px, 100%);
+  padding-block: 28px;
+  text-align: left;
+}
+
+.hero__rule {
+  display: block;
+  width: 48px;
+  height: 2px;
+  margin-bottom: 14px;
+  background: var(--orange);
+}
+
+.hero__kicker {
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.hero__title {
+  color: #fff;
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 800;
+  line-height: 1.42;
+}
+
+.hero__content .btn {
+  margin-top: 20px;
+}
+
+.hero__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.hero__arrow:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.hero__arrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.hero__arrow--prev {
+  inset-inline-start: 24px;
+}
+
+.hero__arrow--next {
+  inset-inline-end: 24px;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    height: 380px;
+  }
+  .hero__content {
+    width: min(440px, 100%);
+  }
+  .hero__arrow {
+    width: 40px;
+    height: 40px;
+  }
+  .hero__arrow--prev {
+    inset-inline-start: 12px;
+  }
+  .hero__arrow--next {
+    inset-inline-end: 12px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    height: 400px;
+  }
+  .hero__shade {
+    background: linear-gradient(
+      180deg,
+      rgba(20, 33, 43, 0.35) 0%,
+      rgba(20, 33, 43, 0.78) 45%,
+      rgba(20, 33, 43, 0.94) 100%
+    );
+  }
+  .hero__inner {
+    align-items: flex-end;
+  }
+  .hero__content {
+    padding-block: 40px 52px;
+  }
+  .hero__arrow {
+    display: none;
+  }
+}
