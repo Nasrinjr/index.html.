@@ -1,0 +1,95 @@
+.footer {
+  position: relative;
+  background: var(--navy);
+  color: #fff;
+  min-height: 200px;
+  margin-top: -24px;
+  overflow: hidden;
+  clip-path: polygon(
+    0 0,
+    53.3% 59px,
+    61.4% 38px,
+    68.6% 59px,
+    80.4% 26px,
+    100% 63px,
+    100% 100%,
+    0 100%
+  );
+}
+
+.footer__bg {
+  position: absolute;
+  inset: 0;
+  background: url('../../assets/img/card-pipe.jpg') center / cover no-repeat;
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.footer__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 12% 90%, rgba(199, 109, 73, 0.22), transparent 55%);
+  pointer-events: none;
+}
+
+.footer__inner {
+  position: relative;
+  z-index: 2;
+  width: 87%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-top: 74px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  direction: ltr;
+}
+
+.footer__brand {
+  direction: rtl;
+  text-align: left;
+}
+
+.footer__title {
+  font-size: 33px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.3px;
+  text-align: left;
+}
+
+.footer__title span {
+  color: var(--orange);
+}
+
+.footer__sub {
+  margin-top: 5px;
+  font-size: 13px;
+  color: #c6d0d8;
+  text-align: left;
+}
+
+.footer__nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  direction: rtl;
+  margin-top: 63px;
+  font-size: 12.5px;
+  color: #d3dbe2;
+}
+
+.footer__nav a {
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.footer__nav a:hover {
+  color: var(--orange);
+}
+
+.footer__sep {
+  width: 1px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.28);
+}

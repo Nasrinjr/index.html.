@@ -1,0 +1,142 @@
+.hero {
+  position: relative;
+  height: 386px;
+  background: #101b24;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  background: url('../../assets/img/hero.jpg') center / cover no-repeat;
+  z-index: 0;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(
+      ellipse 32% 70% at 33% 52%,
+      rgba(10, 16, 22, 0.3) 0%,
+      rgba(10, 16, 22, 0.2) 45%,
+      rgba(10, 16, 22, 0) 82%
+    ),
+    linear-gradient(90deg, rgba(16, 27, 36, 0.1) 0%, rgba(16, 27, 36, 0) 45%);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 3;
+  padding-top: 80px;
+  line-height: 1.2;
+  color: #fff;
+  text-align: left;
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  line-height: 1.5;
+  align-items: center;
+  gap: 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #f4ece4;
+}
+
+.hero__eyebrow::before {
+  content: '';
+  width: 44px;
+  height: 2px;
+  background: var(--orange);
+  flex: none;
+}
+
+.hero__title {
+  margin-top: 18px;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-align: left;
+}
+
+.hero__title span {
+  display: block;
+  margin-top: 0;
+  font-size: 53px;
+  color: var(--orange);
+  line-height: 1.03;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 44px;
+  min-width: 189px;
+  height: 43px;
+  padding: 0 26px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.hero__cta:hover {
+  background: #b5613f;
+}
+
+.hero__nav {
+  position: absolute;
+  top: 152px;
+  z-index: 4;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: rgba(14, 24, 33, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #fff;
+  transition: background 0.2s;
+}
+
+.hero__nav:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.hero__nav svg {
+  width: 16px;
+  height: 16px;
+}
+
+.hero__nav--prev {
+  left: 10px;
+}
+
+.hero__nav--next {
+  right: 10px;
+}
+
+/* angled cream cut at the bottom of the hero */
+.hero__cut {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 70px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero__cut svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,87 @@
+.about {
+  background: var(--cream);
+  position: relative;
+  padding: 26px 0 16px;
+  overflow: hidden;
+}
+
+.about__bg {
+  position: absolute;
+  top: -58px;
+  right: 0;
+  width: 31%;
+  height: 288px;
+  background: url('../../assets/img/card-industrial.jpg') center / cover no-repeat;
+  opacity: 0.1;
+  filter: grayscale(0.35) contrast(0.9);
+  -webkit-mask-image: radial-gradient(ellipse at 100% 35%, #000 18%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 100% 35%, #000 18%, transparent 70%);
+  pointer-events: none;
+}
+
+.about__inner {
+  position: relative;
+  z-index: 2;
+  width: var(--wide-w);
+  max-width: var(--wide-max);
+  margin-inline: auto;
+}
+
+.about__text {
+  max-width: 442px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.about__title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+}
+
+.about__title span {
+  color: var(--orange);
+}
+
+.about__rule {
+  width: 60px;
+  height: 3px;
+  background: var(--orange);
+  margin: 5px auto 0;
+}
+
+.about__body {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--body);
+}
+
+.about__btn {
+  position: absolute;
+  left: 34px;
+  top: 51px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--orange);
+  color: var(--navy);
+  font-size: 14px;
+  font-weight: 600;
+  background: transparent;
+  transition: background 0.2s, color 0.2s;
+}
+
+.about__btn:hover {
+  background: var(--orange);
+  color: #fff;
+}
+
+.about__btn svg {
+  width: 15px;
+  height: 15px;
+}

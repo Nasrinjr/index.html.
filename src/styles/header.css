@@ -1,0 +1,110 @@
+.header {
+  background: var(--cream);
+  height: 66px;
+  position: relative;
+  z-index: 25;
+}
+
+.header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  direction: ltr;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  direction: rtl;
+  color: var(--navy);
+  flex: none;
+}
+
+.header__logo-mark {
+  width: 46px;
+  height: 52px;
+  flex: none;
+}
+
+.header__logo-name {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.2px;
+}
+
+.header__logo-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #6c7681;
+  margin-top: 3px;
+}
+
+.header__right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 77px;
+  direction: ltr;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  direction: rtl;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.header__nav a {
+  position: relative;
+  display: inline-block;
+  padding: 23px 0;
+  color: #26333e;
+  transition: color 0.2s;
+}
+
+.header__nav a:hover {
+  color: var(--orange);
+}
+
+.header__nav a.is-active {
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.header__nav a.is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 3px;
+  background: var(--orange);
+}
+
+.header__search {
+  display: grid;
+  margin-right: 22px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--navy);
+  border-radius: 50%;
+  transition: background 0.2s, color 0.2s;
+}
+
+.header__search:hover {
+  background: #ece5db;
+  color: var(--orange);
+}
+
+.header__search svg {
+  width: 18px;
+  height: 18px;
+}
