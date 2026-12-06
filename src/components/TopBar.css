@@ -1,0 +1,138 @@
+.topbar {
+  height: 35px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 12px;
+}
+
+.topbar__inner {
+  width: min(960px, calc(100% - 40px));
+  height: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.topbar__cta {
+  height: 35px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.topbar__cta:hover {
+  background: #b45f3d;
+}
+
+.topbar__cta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.topbar__info {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  white-space: nowrap;
+}
+
+.topbar__info-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--white);
+  text-decoration: none;
+  opacity: 0.95;
+}
+
+.topbar__info-item svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.topbar__social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.topbar__social a {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.topbar__social a:hover {
+  opacity: 1;
+}
+
+.topbar__social svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (min-width: 1100px) {
+  .topbar__info {
+    transform: translateX(-90px);
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar__info {
+    gap: 14px;
+  }
+
+  .topbar__info-item:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    height: auto;
+    padding: 6px 0;
+  }
+
+  .topbar__inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+  }
+
+  .topbar__cta {
+    height: 30px;
+    order: 1;
+    font-size: 11px;
+  }
+
+  .topbar__social {
+    order: 2;
+  }
+
+  .topbar__info {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    font-size: 11px;
+    gap: 18px;
+  }
+
+  .topbar__info-item:last-child {
+    display: inline-flex;
+  }
+}

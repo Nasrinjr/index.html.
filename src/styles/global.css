@@ -1,0 +1,98 @@
+:root {
+  --cream: #f5f2ee;
+  --navy: #1b2b38;
+  --orange: #c76d49;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: 'Vazirmatn Variable', 'Vazirmatn', Tahoma, sans-serif;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a,
+button {
+  font-family: inherit;
+}
+
+section {
+  scroll-margin-top: 24px;
+}
+
+.container {
+  width: min(1132px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.container-narrow {
+  width: min(960px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.btn--orange {
+  background: var(--orange);
+  color: var(--white);
+}
+
+.btn--orange:hover {
+  background: #b45f3d;
+}
+
+.btn--outline {
+  background: transparent;
+  border: 1px solid var(--orange);
+  color: var(--navy);
+}
+
+.btn--outline:hover {
+  background: var(--orange);
+  color: var(--white);
+}
+
+@media (max-width: 720px) {
+  .container,
+  .container-narrow {
+    width: calc(100% - 40px);
+  }
+}
